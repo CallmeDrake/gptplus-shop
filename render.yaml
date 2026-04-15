@@ -1,0 +1,34 @@
+services:
+  - type: web
+    name: gpt-plus-shop
+    env: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /healthz
+    autoDeploy: true
+    envVars:
+      - key: PAYPAL_CLIENT_ID
+        sync: false
+      - key: PAYPAL_CLIENT_SECRET
+        sync: false
+      - key: PAYPAL_BASE_URL
+        value: https://api-m.sandbox.paypal.com
+      - key: PAYPAL_CURRENCY
+        value: USD
+      - key: PAYPAL_AMOUNT
+        value: "3.75"
+      - key: PRODUCT_ID
+        value: 69c7dc16061632da681c7942
+      - key: PRODUCT_QUANTITY
+        value: "1"
+      - key: DISPLAY_PRICE
+        value: 3.75 USD
+      - key: CANBOSO_API_KEY
+        sync: false
+      - key: CANBOSO_PURCHASE_URL
+        value: https://canboso.com/api/telegram-buyer/purchase
+      - key: CANBOSO_BALANCE_URL
+        value: https://canboso.com/api/telegram-buyer/balance
+      - key: RESERVATION_TTL_MS
+        value: "300000"

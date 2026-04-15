@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Digital Key Shop</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="page">
+      <section class="card hero">
+        <div>
+          <p class="eyebrow">Simple digital shop — secure and safe. </p>
+          <h1>Thank you for your trust</h1>
+          <p class="muted">
+            Customer clicks buy → stock is checked → PayPal payment is completed → the key is delivered directly on this page.
+          </p>
+        </div>
+      </section>
+
+      <section class="card product-card">
+        <div>
+          <p class="label">Product</p>
+          <h2 id="productName">GPT Plus 1 month</h2>
+          <p class="price" id="displayPrice">--</p>
+          <p class="stock-line" id="stockInfo">Checking available keys...</p>
+          <p class="muted small" id="paypalMeta"></p>
+        </div>
+
+        <div class="actions">
+          <button id="buyBtn" class="primary-btn">Buy now</button>
+          <button id="refreshStockBtn" class="ghost-btn">Refresh stock</button>
+          <p class="hint">Stock refreshes automatically every 5 seconds. The checkout will only appear below when a key is available.</p>
+        </div>
+      </section>
+
+      <section id="checkoutSection" class="card hidden">
+        <div class="section-head">
+          <h3>Checkout</h3>
+          <span class="step">Step 1/2</span>
+        </div>
+        <div id="status" class="status info">Ready for payment.</div>
+        <div id="paypal-button-container"></div>
+      </section>
+
+      <section id="resultSection" class="card hidden result-card">
+        <div class="section-head">
+          <h3>Delivery result</h3>
+          <span class="step success">Step 2/2</span>
+        </div>
+
+        <div class="result-grid">
+          <div class="field">
+            <span>Order code</span>
+            <strong id="orderCode">--</strong>
+          </div>
+          <div class="field">
+            <span>Product</span>
+            <strong id="productType">GPT Plus 1 month</strong>
+          </div>
+          <div class="field wide">
+            <span>Delivered key</span>
+            <div class="key-box">
+              <code id="deliveredKey">--</code>
+              <button id="copyBtn" class="ghost-btn">Copy</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card instruction-card">
+        <div class="section-head">
+          <h3>Instructions</h3>
+        </div>
+<div class="instruction-box" id="instructionBox">
+  <p><strong>Everything runs locally on your device — secure and safe.</strong></p>
+<p><i>After logging into your GPT account in the browser.</i></p>
+  <ol>
+    <li>
+      Open
+      <a href="https://chong.plus/" target="_blank" rel="noopener noreferrer">
+        chong.plus
+      </a>
+    </li>
+    <li>Paste your purchase key.</li>
+    <li>
+      Open
+      <a href="https://chatgpt.com/api/auth/session" target="_blank" rel="noopener noreferrer">
+        chatgpt.com/api/auth/session
+      </a>,
+      copy all text, then paste it into step 1.
+    </li>
+    <li>Click recharge, wait 10 seconds, then reload ChatGPT.</li>
+  </ol>
+</div>
+      </section>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
